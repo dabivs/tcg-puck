@@ -315,9 +315,9 @@ function renderSettings() {
     const swu = isSwuGame(currentGame());
     b.className = "sw" + (c < 0 ? " auto" : "") + (st.ring === c ? " on" : "");
     if (c < 0) {
-      // Default: follows the player's aspect (SWU) or player colour; any swatch overrides it.
+      // Default: follows the player's aspect (SWU) or player color; any swatch overrides it.
       b.textContent = swu ? "Aspect" : "Player";
-      b.title = swu ? "Ring follows your selected aspect" : "Ring uses your player colour";
+      b.title = swu ? "Ring follows your selected aspect" : "Ring uses your player color";
       b.style.background = playerColor(st.seat);
     } else {
       b.title = "#" + c.toString(16).padStart(6, "0");
@@ -328,7 +328,7 @@ function renderSettings() {
   });
   const custom = document.createElement("input");
   custom.type = "color";
-  custom.title = "Any colour";
+  custom.title = "Any color";
   custom.value = st.ring >= 0 ? "#" + st.ring.toString(16).padStart(6, "0") : "#2dd4bf";
   custom.style.cssText = "width:26px;height:26px;border:none;background:none;padding:0;cursor:pointer";
   custom.onchange = () => set("ring", parseInt(custom.value.slice(1), 16));
