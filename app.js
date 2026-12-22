@@ -2,7 +2,7 @@
 // text protocol in the firmware's src/usbapi.cpp, and flashes firmware with
 // esptool-js. Works in Chrome / Edge on a computer.
 
-const APP_VERSION = "1.1.0";
+const APP_VERSION = "1.2.0";
 const ESPTOOL_URL = "https://cdn.jsdelivr.net/npm/esptool-js@0.6.0/bundle.js";
 
 const PLAYER_COLORS = ["#2DD4BF", "#A78BFA", "#FBBF24", "#F472B6"];
@@ -117,6 +117,8 @@ let st = null;            // @state from the puck
 let games = [];           // editable copy of st.games
 let gamesDirty = false;
 let manifest = null;
+let channel = localStorage.getItem("fwChannel") === "beta" ? "beta" : "stable";
+const fwBase = () => (channel === "beta" ? "firmware/beta/" : "firmware/");
 let busy = false;
 
 function boardName(b) { return BOARD_NAMES[b] || b; }
@@ -503,7 +505,7 @@ function cmpVer(a, b) {
 }
 async function loadManifest() {
   try {
-    const r = await fetch("firmware/manifest.json", { cache: "no-cache" });
+    const r = await fetch(fwBase() + "manifest.json", { cache: "no-cache" });
     manifest = await r.json();
   } catch (e) { manifest = null; }
   const sel = $("instBoard");
@@ -512,14 +514,22 @@ async function loadManifest() {
   renderUpdate();
 }
 function renderUpdate() {
-  $("fwLatest").textContent = manifest ? manifest.version : "unavailable";
+  document.querySelectorAll("#fwChannel button").forEach((b) => {
+    b.classList.toggle("on", b.dataset.v === channel);
+    b.onclick = () => { channel = b.dataset.v; localStorage.setItem("fwChannel", channel); loadManifest(); };
+  });
+  $("fwChannelNote").textContent = channel === "beta"
+    ? "Beta: newest features, not fully tested yet. Switch back to Stable any time and reinstall."
+    : "Stable: tested releases.";
+  $("fwLatest").textContent = manifest ? `${manifest.version}${channel === "beta" ? " (beta)" : ""}` : "unavailable";
   $("fwNotes").innerHTML = manifest && manifest.notes ? manifest.notes.map((n) => "• " + esc(n)).join("<br>") : "";
   const on = !!(link && hello);
   $("fwPuck").textContent = on ? `${hello.fw} (${boardName(hello.board)})` : "–";
   const can = on && manifest && manifest.boards[hello.board];
   const newer = can && cmpVer(manifest.version, hello.fw) > 0;
   $("btnUpdate").disabled = !can;
-  $("btnUpdate").textContent = !on ? "Connect a puck first" : newer ? `Update to ${manifest.version}` : "Reinstall " + (manifest ? manifest.version : "");
+  const older = can && cmpVer(manifest.version, hello.fw) < 0;
+  $("btnUpdate").textContent = !on ? "Connect a puck first" : newer ? `Update to ${manifest.version}` : older ? `Go back to ${manifest.version}` : "Reinstall " + (manifest ? manifest.version : "");
   $("btnInstallFw").disabled = !manifest;
 }
 
@@ -538,10 +548,10 @@ async function flash(port, board) {
   bar.style.width = "0";
   busyOn();
   try {
-    fwLog(`Downloading firmware ${manifest.version} for ${boardName(board)}…`);
+    fwLog(`Downloading ${channel} firmware ${manifest.version} for ${boardName(board)}…`);
     const fileArray = [];
     for (const f of info.files) {
-      const r = await fetch("firmware/" + f.path, { cache: "no-cache" });
+      const r = await fetch(fwBase() + f.path, { cache: "no-cache" });
       if (!r.ok) throw new Error("missing file " + f.path);
       fileArray.push({ data: new Uint8Array(await r.arrayBuffer()), address: f.address });
     }

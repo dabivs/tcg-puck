@@ -12,6 +12,6 @@ With a puck plugged in over USB you can:
 
 Pucks need firmware 1.4.0 or newer to talk to the app. A puck on older firmware can be updated from the **Update** tab → *Install on any puck*.
 
-`firmware/` holds the current release for each board; `firmware/manifest.json` lists the version and files.
+`firmware/` holds the stable release for each board and `firmware/beta/` the beta; each has a `manifest.json` with the version and files. Pick the channel on the app's Update tab.
 
 See [LICENSE](LICENSE): free for noncommercial use; commercial use needs written permission.

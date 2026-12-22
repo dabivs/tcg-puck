@@ -1,0 +1,67 @@
+{
+  "version": "1.4.2",
+  "notes": [
+    "Tap to link: open Settings \u2192 Link on two pucks and hold them together; both ask \"Link with <name>?\" and join the same table once both say yes",
+    "Drop lost pucks moved to the Link screen; Link row shows how many pucks are connected",
+    "\"Color boost\" spelling on the 2.8\"",
+    "Linked play: a puck that's been out of touch for a while drops off the others' screens (Settings \u2192 Drop lost pucks: 30 s / 1 min / 5 min / Never); it comes back as soon as it reconnects",
+    "Ring color: 'Aspect' follows your aspect in Star Wars Unlimited; picking a color overrides it",
+    "Companion app support over USB: games, settings and background pictures",
+    "Aspect / game background pictures",
+    "Knob: 1, 2 or 3 clicks per point",
+    "Count: Damage ring fills up and turns red at 75%",
+    "4-player one dial on the knob pucks",
+    "New flash layout (two app slots + picture storage); games and settings are kept"
+  ],
+  "boards": {
+    "knob": {
+      "files": [
+        {
+          "path": "knob/bootloader.bin",
+          "address": 0
+        },
+        {
+          "path": "knob/partitions.bin",
+          "address": 32768
+        },
+        {
+          "path": "knob/firmware.bin",
+          "address": 65536
+        }
+      ]
+    },
+    "lcd185": {
+      "files": [
+        {
+          "path": "lcd185/bootloader.bin",
+          "address": 0
+        },
+        {
+          "path": "lcd185/partitions.bin",
+          "address": 32768
+        },
+        {
+          "path": "lcd185/firmware.bin",
+          "address": 65536
+        }
+      ]
+    },
+    "lcd28": {
+      "files": [
+        {
+          "path": "lcd28/bootloader.bin",
+          "address": 0
+        },
+        {
+          "path": "lcd28/partitions.bin",
+          "address": 32768
+        },
+        {
+          "path": "lcd28/firmware.bin",
+          "address": 65536
+        }
+      ]
+    }
+  },
+  "channel": "beta"
+}

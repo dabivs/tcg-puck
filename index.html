@@ -136,7 +136,9 @@
     <section id="tab-update" class="tab">
       <div class="layout">
         <div class="card grow">
-          <div class="t">Firmware</div>
+          <div class="row" style="padding-top:0"><span class="t">Firmware</span>
+            <div class="seg" id="fwChannel"><button data-v="stable">Stable</button><button data-v="beta">Beta</button></div></div>
+          <div class="s" id="fwChannelNote"></div>
           <div class="kv"><span>On this puck</span><b id="fwPuck">–</b></div>
           <div class="kv"><span>Latest</span><b id="fwLatest">–</b></div>
           <div class="s" id="fwNotes"></div>
