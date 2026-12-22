@@ -1,7 +1,7 @@
 // Offline cache for the app shell. Firmware files always come from the network
 // first so an update is never stale.
-const CACHE = "tcg-puck-v5";
-const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const CACHE = "tcg-puck-v6";
+const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icons/puck-192.png", "icons/puck-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
