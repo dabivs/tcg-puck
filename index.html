@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCG Puck</title>
+<meta name="theme-color" content="#0b0f14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="brand"><img src="icons/icon-192.png" alt=""><span>TCG Puck</span></div>
+    <div class="lbl">Connected puck</div>
+    <div id="puckCard" class="pk empty">
+      <div class="dot">–</div>
+      <div class="grow"><div class="t">No puck connected</div><div class="s">Plug a puck in with USB</div></div>
+    </div>
+    <button id="btnConnect" class="btn">Connect puck</button>
+    <button id="btnIdentify" class="ghost" disabled>Identify (flash screen)</button>
+    <button id="btnDisconnect" class="ghost" disabled>Disconnect</button>
+    <div class="grow"></div>
+    <div id="installBox" class="note">
+      <div class="t">Install</div>
+      <div class="s" id="installHint">Click Install in your browser's address bar to keep this app on your computer.</div>
+      <button id="btnInstall" class="ghost" hidden>Install app</button>
+    </div>
+    <div class="s ver" id="appVer"></div>
+  </aside>
+
+  <main id="main">
+    <div id="unsupported" class="banner" hidden>
+      This browser can't talk to USB devices. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.
+    </div>
+    <header class="head">
+      <div>
+        <h1 id="puckTitle">Welcome</h1>
+        <div class="s" id="puckSub">Connect a puck with its USB cable to edit games, settings and backgrounds, or to update it.</div>
+      </div>
+    </header>
+    <nav class="tabs" id="tabs">
+      <button data-tab="games" class="on">Games</button>
+      <button data-tab="settings">Settings</button>
+      <button data-tab="backgrounds">Backgrounds</button>
+      <button data-tab="update">Update</button>
+    </nav>
+
+    <!-- Games -->
+    <section id="tab-games" class="tab on">
+      <div class="layout">
+        <div class="card grow">
+          <table class="games">
+            <thead><tr><th></th><th>Game</th><th>Start</th><th>Per click</th><th title="Each player picks their own starting life (e.g. SWU bases)">Per player</th><th title="Track commander damage">Cmd dmg</th><th>Quick picks</th><th></th></tr></thead>
+            <tbody id="gameRows"></tbody>
+          </table>
+          <div class="bar">
+            <select id="tmplSelect"><option value="">+ Add game…</option></select>
+            <span class="s" id="gameCount"></span>
+            <div class="grow"></div>
+            <button id="btnGamesRevert" class="ghost">Undo changes</button>
+            <button id="btnGamesSend" class="btn">Send to puck</button>
+          </div>
+        </div>
+        <div class="side-col">
+          <div class="card">
+            <div class="t">Playing now</div>
+            <div class="s" id="playingNow">–</div>
+            <div class="row"><span>Players</span><select id="setPlayers"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+            <button id="btnNewGame" class="ghost wide">New game (reset life)</button>
+          </div>
+          <div class="card s">Tip: ▶ on a row switches the puck to that game. Edits go to the puck when you press <b>Send to puck</b>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="tab-settings" class="tab">
+      <div class="layout">
+        <div class="card grow">
+          <div class="row"><span>Brightness <b id="brightVal"></b></span><input type="range" id="setBright" min="10" max="100" step="5"></div>
+          <div class="row"><span>Count</span><div class="seg" id="setCount"><button data-v="0">Life ↓</button><button data-v="1">Damage ↑</button></div></div>
+          <div class="row knob-only"><span>Knob clicks per point</span><div class="seg" id="setKdiv"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+          <div class="row"><span>One dial / face to face</span><input type="checkbox" class="tog" id="setDuo"></div>
+          <div class="row"><span>Haptics</span><input type="checkbox" class="tog" id="setHaptics"></div>
+          <div class="row"><span>Power saver</span><input type="checkbox" class="tog" id="setPsave"></div>
+          <div class="row"><span>Lock to my seat (linked play)</span><input type="checkbox" class="tog" id="setLock"></div>
+          <div class="row"><span>Round timer (minutes)</span><input type="number" id="setTmin" min="1" max="99"></div>
+          <div class="row lcd28-only"><span>Colour boost</span><div class="seg" id="setGamma"><button data-v="10">Off</button><button data-v="14">1.4</button><button data-v="18">1.8</button><button data-v="22">2.2</button><button data-v="26">2.6</button></div></div>
+          <div class="row"><span>Ring colour</span><div class="swatches" id="setRing"></div></div>
+        </div>
+        <div class="side-col">
+          <div class="card">
+            <div class="t">Players</div>
+            <div id="playerRows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Backgrounds -->
+    <section id="tab-backgrounds" class="tab">
+      <div class="layout">
+        <div class="card grow">
+          <div class="t">Pick a slot</div>
+          <div class="s">Star Wars Unlimited shows the picture for each player's aspect. "Other games" is used for everything else.</div>
+          <div class="tiles" id="bgTiles"></div>
+          <div class="s" id="bgSpace"></div>
+        </div>
+        <div class="side-col wide-col">
+          <div class="card editor">
+            <div class="t" id="edTitle">Choose a slot</div>
+            <div class="preview-wrap">
+              <canvas id="edCanvas" width="360" height="360"></canvas>
+              <div class="overlay" id="edOverlay"><div class="ov-name">PLAYER 1</div><div class="ov-num">30</div></div>
+            </div>
+            <div class="s center">Drag to move · scroll or use the slider to zoom</div>
+            <div class="row"><span>Zoom</span><input type="range" id="edZoom" min="100" max="400" value="100"></div>
+            <div class="row"><span>Darken</span><input type="range" id="edDim" min="0" max="80" value="40"></div>
+            <div class="bar">
+              <label class="ghost file">Choose picture<input type="file" id="edFile" accept="image/*" hidden></label>
+              <button id="edDelete" class="ghost">Remove from puck</button>
+              <div class="grow"></div>
+              <button id="edSend" class="btn">Send to puck</button>
+            </div>
+            <div class="progress" id="edProg" hidden><div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Update -->
+    <section id="tab-update" class="tab">
+      <div class="layout">
+        <div class="card grow">
+          <div class="t">Firmware</div>
+          <div class="kv"><span>On this puck</span><b id="fwPuck">–</b></div>
+          <div class="kv"><span>Latest</span><b id="fwLatest">–</b></div>
+          <div class="s" id="fwNotes"></div>
+          <div class="bar">
+            <button id="btnUpdate" class="btn" disabled>Update this puck</button>
+          </div>
+          <div class="progress" id="fwProg" hidden><div></div></div>
+          <pre id="fwLog" class="log" hidden></pre>
+        </div>
+        <div class="side-col">
+          <div class="card">
+            <div class="t">Install on any puck</div>
+            <div class="s">For a new puck, or one that won't connect. Pick the board, plug it in, then Install.</div>
+            <div class="row"><span>Board</span><select id="instBoard"></select></div>
+            <button id="btnInstallFw" class="ghost wide">Install firmware…</button>
+            <div class="s">Games, names and settings stay on the puck.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
