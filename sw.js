@@ -1,6 +1,6 @@
 // Offline cache for the app shell. Firmware files always come from the network
 // first so an update is never stale.
-const CACHE = "tcg-puck-v2";
+const CACHE = "tcg-puck-v3";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
