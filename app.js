@@ -2,7 +2,7 @@
 // text protocol in the firmware's src/usbapi.cpp, and flashes firmware with
 // esptool-js. Works in Chrome / Edge on a computer.
 
-const APP_VERSION = "1.0.1";
+const APP_VERSION = "1.1.0";
 const ESPTOOL_URL = "https://cdn.jsdelivr.net/npm/esptool-js@0.6.0/bundle.js";
 
 const PLAYER_COLORS = ["#2DD4BF", "#A78BFA", "#FBBF24", "#F472B6"];
@@ -306,6 +306,7 @@ function renderSettings() {
   tog("setHaptics", st.haptics, "haptics");
   tog("setPsave", st.psave, "psave");
   tog("setLock", st.lock, "lock");
+  seg("setLdrop", st.ldrop ?? 60, "ldrop");
   $("setTmin").value = st.tmin;
   const ring = $("setRing");
   ring.innerHTML = "";
