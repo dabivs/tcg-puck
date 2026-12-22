@@ -2,7 +2,7 @@
 // text protocol in the firmware's src/usbapi.cpp, and flashes firmware with
 // esptool-js. Works in Chrome / Edge on a computer.
 
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "1.0.1";
 const ESPTOOL_URL = "https://cdn.jsdelivr.net/npm/esptool-js@0.6.0/bundle.js";
 
 const PLAYER_COLORS = ["#2DD4BF", "#A78BFA", "#FBBF24", "#F472B6"];
@@ -311,9 +311,17 @@ function renderSettings() {
   ring.innerHTML = "";
   RING_SWATCHES.forEach((c) => {
     const b = document.createElement("button");
+    const swu = isSwuGame(currentGame());
     b.className = "sw" + (c < 0 ? " auto" : "") + (st.ring === c ? " on" : "");
-    b.title = c < 0 ? "Player colour" : "#" + c.toString(16).padStart(6, "0");
-    if (c >= 0) b.style.background = b.title;
+    if (c < 0) {
+      // Default: follows the player's aspect (SWU) or player colour; any swatch overrides it.
+      b.textContent = swu ? "Aspect" : "Player";
+      b.title = swu ? "Ring follows your selected aspect" : "Ring uses your player colour";
+      b.style.background = playerColor(st.seat);
+    } else {
+      b.title = "#" + c.toString(16).padStart(6, "0");
+      b.style.background = b.title;
+    }
     b.onclick = () => set("ring", c);
     ring.appendChild(b);
   });

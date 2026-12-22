@@ -1,6 +1,7 @@
 {
   "version": "1.4.0",
   "notes": [
+    "Ring colour: 'Aspect' follows your aspect in Star Wars Unlimited; picking a colour overrides it",
     "Companion app support over USB: games, settings and background pictures",
     "Aspect / game background pictures",
     "Knob: 1, 2 or 3 clicks per point",
@@ -9,8 +10,53 @@
     "New flash layout (two app slots + picture storage); games and settings are kept"
   ],
   "boards": {
-    "knob":   { "files": [ {"path": "knob/bootloader.bin", "address": 0}, {"path": "knob/partitions.bin", "address": 32768}, {"path": "knob/firmware.bin", "address": 65536} ] },
-    "lcd185": { "files": [ {"path": "lcd185/bootloader.bin", "address": 0}, {"path": "lcd185/partitions.bin", "address": 32768}, {"path": "lcd185/firmware.bin", "address": 65536} ] },
-    "lcd28":  { "files": [ {"path": "lcd28/bootloader.bin", "address": 0}, {"path": "lcd28/partitions.bin", "address": 32768}, {"path": "lcd28/firmware.bin", "address": 65536} ] }
+    "knob": {
+      "files": [
+        {
+          "path": "knob/bootloader.bin",
+          "address": 0
+        },
+        {
+          "path": "knob/partitions.bin",
+          "address": 32768
+        },
+        {
+          "path": "knob/firmware.bin",
+          "address": 65536
+        }
+      ]
+    },
+    "lcd185": {
+      "files": [
+        {
+          "path": "lcd185/bootloader.bin",
+          "address": 0
+        },
+        {
+          "path": "lcd185/partitions.bin",
+          "address": 32768
+        },
+        {
+          "path": "lcd185/firmware.bin",
+          "address": 65536
+        }
+      ]
+    },
+    "lcd28": {
+      "files": [
+        {
+          "path": "lcd28/bootloader.bin",
+          "address": 0
+        },
+        {
+          "path": "lcd28/partitions.bin",
+          "address": 32768
+        },
+        {
+          "path": "lcd28/firmware.bin",
+          "address": 65536
+        }
+      ]
+    }
   }
 }
