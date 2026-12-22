@@ -1,6 +1,9 @@
 {
-  "version": "1.4.1",
+  "version": "1.4.2",
   "notes": [
+    "Tap to link: open Settings \u2192 Link on two pucks and hold them together; both ask \"Link with <name>?\" and join the same table once both say yes",
+    "Drop lost pucks moved to the Link screen; Link row shows how many pucks are connected",
+    "\"Color boost\" spelling on the 2.8\"",
     "Linked play: a puck that's been out of touch for a while drops off the others' screens (Settings \u2192 Drop lost pucks: 30 s / 1 min / 5 min / Never); it comes back as soon as it reconnects",
     "Ring color: 'Aspect' follows your aspect in Star Wars Unlimited; picking a color overrides it",
     "Companion app support over USB: games, settings and background pictures",
