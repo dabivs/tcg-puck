@@ -85,3 +85,4 @@ table.games{width:100%;border-collapse:collapse}
 .pr input{flex:1;min-width:0}
 @media (max-width:900px){#app{flex-direction:column}#side{width:auto;height:auto;position:static}.layout{flex-direction:column}.side-col,.wide-col{width:100%}}
 .card .ghost,.card select,.card input[type=number],.card input[type=text]{background:#0b0f14}
+[hidden]{display:none!important}
