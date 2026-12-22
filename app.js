@@ -2,7 +2,7 @@
 // text protocol in the firmware's src/usbapi.cpp, and flashes firmware with
 // esptool-js. Works in Chrome / Edge on a computer.
 
-const APP_VERSION = "1.2.0";
+const APP_VERSION = "1.2.1";
 const ESPTOOL_URL = "https://cdn.jsdelivr.net/npm/esptool-js@0.6.0/bundle.js";
 
 const PLAYER_COLORS = ["#2DD4BF", "#A78BFA", "#FBBF24", "#F472B6"];
@@ -662,6 +662,19 @@ function setup() {
   $("setBright").onchange = () => set("bright", $("setBright").value);
   $("setTmin").onchange = () => set("tmin", clampInt($("setTmin").value, 1, 99, 50));
   $("btnUpdate").onclick = updateConnected;
+  // Installed apps have no browser reload button: fetch the newest app files,
+  // then reload (the puck reconnects by itself afterwards).
+  $("btnRefresh").onclick = async () => {
+    if (busy) return toast("Wait for the current job to finish", true);
+    $("btnRefresh").textContent = "↻ Refreshing…";
+    try {
+      const reg = "serviceWorker" in navigator && (await navigator.serviceWorker.getRegistration());
+      if (reg) await reg.update();
+      if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+    } catch (e) {}
+    if (link) await disconnect();
+    location.reload();
+  };
   $("btnInstallFw").onclick = installAny;
   setupEditor();
 

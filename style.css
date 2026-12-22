@@ -16,6 +16,8 @@ button,select,input{font-family:inherit;font-size:13px;color:inherit}
 .s{font-size:12px;color:var(--mut);line-height:1.45}
 .center{text-align:center}
 .ver{margin:0 6px}
+.verrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 0 6px}
+.ghost.small{padding:7px 12px;font-size:12px}
 .btn{background:var(--acc);color:var(--acc-d);border:none;border-radius:12px;padding:11px 16px;font-weight:600;cursor:pointer}
 .btn:disabled{opacity:.4;cursor:default}
 .ghost{background:var(--card);border:none;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer;text-align:center}
