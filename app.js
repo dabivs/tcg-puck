@@ -670,7 +670,7 @@ function setup() {
     try {
       const reg = "serviceWorker" in navigator && (await navigator.serviceWorker.getRegistration());
       if (reg) await reg.update();
-      if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+      if (navigator.onLine && window.caches) for (const k of await caches.keys()) await caches.delete(k);
     } catch (e) {}
     if (link) await disconnect();
     location.reload();
