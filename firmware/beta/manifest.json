@@ -1,6 +1,8 @@
 {
-  "version": "1.4.3",
+  "version": "1.4.4",
   "notes": [
+    "Pucks no longer link by themselves: each starts in its own group and only links after tap to link. The Link screen shows the group code; tap it to leave the group",
+    "Beta pucks (1.4.4+) don't link with Stable pucks (1.4.1) - put every puck at the table on the same channel",
     "New Settings \u2192 Game options page: Bases, Players, Count and Health history",
     "Lock to my seat moved to the Link screen",
     "\"Waiting for players\" pill shortened to fit round screens",
