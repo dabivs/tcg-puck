@@ -1,6 +1,7 @@
 {
-  "version": "1.4.8",
+  "version": "1.4.9",
   "notes": [
+    "Tap to link works at touching distance on the knob pucks (cutoff -60 dBm) and when only one puck hears the other well; shorter hint on the Link screen",
     "After tap to link: \"Start a new game together?\" - New game resets everyone's totals; Keep scores (or no answer in 10 s) leaves them",
     "Triple tap an empty spot on any settings screen to jump straight back to the main screen",
     "New Settings \u2192 Puck options page: Knob clicks, Link, Brightness, Name, Haptics, Rotation, Battery and Power saver",
