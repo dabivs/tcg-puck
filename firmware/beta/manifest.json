@@ -1,6 +1,7 @@
 {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "notes": [
+    "Main screen swipes: up = reset, down = game list, left to right = Game options, right to left = Puck options (Done goes straight back). Hold the centre for full Settings",
     "Round timer and Dice & coin each have their own entry under Settings \u2192 Game options; Ring color moved to Puck options",
     "Tap to link works at touching distance on the knob pucks (cutoff -60 dBm) and when only one puck hears the other well; shorter hint on the Link screen",
     "After tap to link: \"Start a new game together?\" - New game resets everyone's totals; Keep scores (or no answer in 10 s) leaves them",
