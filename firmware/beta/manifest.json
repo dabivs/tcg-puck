@@ -1,6 +1,7 @@
 {
-  "version": "1.4.4",
+  "version": "1.4.5",
   "notes": [
+    "Aspect choice moved to Settings \u2192 Game options (Star Wars Unlimited); Ring color is always on the main Settings page and \"Aspect\" means it follows your aspect",
     "Pucks no longer link by themselves: each starts in its own group and only links after tap to link. The Link screen shows the group code; tap it to leave the group",
     "Beta pucks (1.4.4+) don't link with Stable pucks (1.4.1) - put every puck at the table on the same channel",
     "New Settings \u2192 Game options page: Bases, Players, Count and Health history",
