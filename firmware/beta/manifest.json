@@ -1,6 +1,7 @@
 {
-  "version": "1.4.6",
+  "version": "1.4.7",
   "notes": [
+    "Triple tap an empty spot on any settings screen to jump straight back to the main screen",
     "New Settings \u2192 Puck options page: Knob clicks, Link, Brightness, Name, Haptics, Rotation, Battery and Power saver",
     "Aspect choice moved to Settings \u2192 Game options (Star Wars Unlimited); Ring color is always on the main Settings page and \"Aspect\" means it follows your aspect",
     "Pucks no longer link by themselves: each starts in its own group and only links after tap to link. The Link screen shows the group code; tap it to leave the group",
