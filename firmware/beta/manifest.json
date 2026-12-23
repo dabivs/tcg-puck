@@ -1,6 +1,9 @@
 {
-  "version": "1.4.2",
+  "version": "1.4.3",
   "notes": [
+    "New Settings \u2192 Game options page: Bases, Players, Count and Health history",
+    "Lock to my seat moved to the Link screen",
+    "\"Waiting for players\" pill shortened to fit round screens",
     "Tap to link: open Settings \u2192 Link on two pucks and hold them together; both ask \"Link with <name>?\" and join the same table once both say yes",
     "Drop lost pucks moved to the Link screen; Link row shows how many pucks are connected",
     "\"Color boost\" spelling on the 2.8\"",
